@@ -1,0 +1,14 @@
+{
+  "name": "AI 图像识别与画质分析工具",
+  "short_name": "画质分析",
+  "description": "支持多格式图片解码与画质评分的移动端工具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e1a",
+  "theme_color": "#0f1220",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

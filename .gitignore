@@ -1,0 +1,8 @@
+# 本地配置与临时文件
+.claude/settings.local.json
+/tmp/
+*.log
+node_modules/
+.DS_Store
+
+# 保留 .claude/skills 和 .claude/scripts（项目级工程化配置，需入库）

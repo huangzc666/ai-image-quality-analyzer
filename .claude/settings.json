@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check:*)",
+      "Bash(node /tmp/*.mjs)",
+      "Bash(nohup python3 -m http.server 8765)",
+      "Bash(python3 -m http.server 8765)",
+      "Bash(curl -s -o /dev/null -w * http://localhost:8765/*)",
+      "Bash(curl -s http://localhost:8765/*)",
+      "Bash(pgrep -f http.server)",
+      "Bash(ls /home/ts/Documents/AI_demo/.claude/skills)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /home/ts/Documents/AI_demo/.claude/scripts/js-check.mjs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /home/ts/Documents/AI_demo && node .claude/scripts/smoke-check.mjs 2>&1 | tail -25"
+          }
+        ]
+      }
+    ]
+  }
+}
